@@ -4,11 +4,17 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
-- Add an offline CrewAI example, `examples/crewai-hooks/`, that gates tool calls with a
-  before-tool-call hook and blocks on errors (#59).
+- Reject duplicate JSON keys, missing required fields and unknown fields in GitHub Action records (#77).
+- Expose `predict-then-compile diff` as a CLI subcommand alongside `predict-then-compile-diff` (#75).
+
+- Both MCP servers now include `speech_acts` in `list_taxonomy` so clients can
+  discover the accepted labels for `check_action` (#71).
 
 - `audit-mcp` now flags shell command strings passed with `-c` or `-lc` even when
   the shell is specified by path, such as `/bin/sh` or `/usr/bin/bash` (#68).
+
+- Reject duplicate example IDs in the local Subtask 3 JSONL scorer with the
+  offending ID and line number, rather than silently replacing a row.
 
 - Strict validation rejects `severity: []` because the rule can never match. Omit
   `severity` to match every level; `strict=False` retains legacy behavior (#58).
@@ -33,6 +39,8 @@ All notable changes to this project are documented in this file.
   loaded with a different threshold than the file says. With `strict=False`, a value that can't be
   read as a number is now a `ValueError` that names the setting.
 - Document `python -m predict_then_compile` as an equivalent of the `predict-then-compile` command, and link the `predict-then-compile-mcp` wrapper package on PyPI from the README's MCP server section.
+- Add an offline CrewAI example, `examples/crewai-hooks/`, that gates tool calls with a
+  before-tool-call hook and blocks on errors (#59).
 
 ## [2.4.0] — 2026-12-22
 
