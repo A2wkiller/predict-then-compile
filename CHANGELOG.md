@@ -42,6 +42,11 @@ All notable changes to this project are documented in this file.
 - Add an offline CrewAI example, `examples/crewai-hooks/`, that gates tool calls with a
   before-tool-call hook and blocks on errors (#59).
 
+- Strict validation now rejects a rule `id` that is present, non-null and not a string
+  (list, mapping, integer, float or boolean) as a named problem, instead of crashing
+  with `TypeError: unhashable type` or loading an odd audit-trail name. Missing/null
+  ids still mean "unnamed" and `strict=False` is unchanged (#61).
+
 ## [2.4.0] — 2026-12-22
 
 - Add a coding-agent hook: `predict-then-compile hook --host claude|cursor|codex` (also installed
