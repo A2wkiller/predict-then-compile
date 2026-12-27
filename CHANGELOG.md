@@ -39,6 +39,8 @@ All notable changes to this project are documented in this file.
   loaded with a different threshold than the file says. With `strict=False`, a value that can't be
   read as a number is now a `ValueError` that names the setting.
 - Document `python -m predict_then_compile` as an equivalent of the `predict-then-compile` command, and link the `predict-then-compile-mcp` wrapper package on PyPI from the README's MCP server section.
+- Add an offline CrewAI example, `examples/crewai-hooks/`, that gates tool calls with a
+  before-tool-call hook and blocks on errors (#59).
 
 ## [2.4.0] — 2026-12-22
 
