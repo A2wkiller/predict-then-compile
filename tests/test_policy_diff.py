@@ -55,6 +55,33 @@ def test_bundled_diff_counts_and_examples():
         assert example["old_intervention"] != example["new_intervention"]
 
 
+def test_examples_limit_is_configurable():
+    default = policy_diff("illustrative-v1", "enterprise-strict-demo")
+    assert len(default["examples"]) == 10  # five per direction
+
+    one = policy_diff("illustrative-v1", "enterprise-strict-demo", examples=1)
+    assert len(one["examples"]) == 2
+    assert one["records_changed"] == default["records_changed"]
+
+    none = policy_diff("illustrative-v1", "enterprise-strict-demo", examples=0)
+    assert none["examples"] == []
+
+
+def test_cli_examples_flag_sets_the_heading_and_rejects_negatives():
+    one = _cli("illustrative-v1", "enterprise-strict-demo", "--examples", "1")
+    assert one.returncode == 0, one.stderr
+    assert "Examples (up to 1 per direction):" in one.stdout
+    assert one.stdout.count('"direction"') == 2
+
+    hidden = _cli("illustrative-v1", "enterprise-strict-demo", "--examples", "0")
+    assert hidden.returncode == 0, hidden.stderr
+    assert "Examples" not in hidden.stdout
+
+    negative = _cli("illustrative-v1", "enterprise-strict-demo", "--examples", "-1")
+    assert negative.returncode == 2
+    assert "--examples" in negative.stderr
+
+
 def test_identity_and_reverse_comparison():
     a, b = "illustrative-v1", "enterprise-strict-demo"
     same = policy_diff(a, a)
